@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1" name="viewport"/>
+        <title>
+            Financing | AutoNova
+        </title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet"/>
+        <link href="../css/styles.css" rel="stylesheet"/>
+        <link href="../css/interactive-accessibility.css" rel="stylesheet"/>
+    </head>
+    <body class="nova" data-page="financing" data-root="../">
+        <a class="skip" href="#main">
+            <span data-en="Skip to content" data-sq="Kalo te përmbajtja">
+                Skip to content
+            </span>
+        </a>
+        <header class="nova-header">
+            <a class="brand" href="../index.html">
+                <strong>
+                    AUTO
+                    <span>
+                        NOVA
+                    </span>
+                </strong>
+                <small data-en="Every car, a journey that belongs to you." data-sq="Çdo makinë, një udhëtim që të përket.">
+                    Every car, a journey that belongs to you.
+                </small>
+            </a>
+            <button aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button">
+                ☰
+            </button>
+            <nav aria-label="Main navigation" class="nova-nav">
+                <a href="../index.html">
+                    <span data-en="Home" data-sq="Kryefaqja">
+                        Home
+                    </span>
+                </a>
+                <a href="../pages/vehicles.html">
+                    <span data-en="Vehicles" data-sq="Automjetet">
+                        Vehicles
+                    </span>
+                </a>
+                <a href="../pages/categories.html">
+                    <span data-en="Categories" data-sq="Kategoritë">
+                        Categories
+                    </span>
+                </a>
+                <a href="../pages/compare.html">
+                    <span data-en="Compare" data-sq="Krahasimi">
+                        Compare
+                    </span>
+                </a>
+                <a aria-current="page" href="../pages/financing.html">
+                    <span data-en="Financing" data-sq="Financimi">
+                        Financing
+                    </span>
+                </a>
+                <a href="../pages/about.html">
+                    <span data-en="About Us" data-sq="Rreth nesh">
+                        About Us
+                    </span>
+                </a>
+                <a href="../pages/contact.html">
+                    <span data-en="Contact" data-sq="Kontakt">
+                        Contact
+                    </span>
+                </a>
+                <a aria-label="Favorites" href="../pages/vehicles.html?favorites=1" id="favorites-link">
+                    ♡
+                    <span id="favorite-count">
+                        0
+                    </span>
+                </a>
+            </nav>
+            <div class="lang">
+                <button data-lang="sq" type="button">
+                    AL
+                </button>
+                <button data-lang="en" type="button">
+                    EN
+                </button>
+            </div>
+        </header>
+        <main class="nova-main" id="main">
+            <section class="intro">
+                <div class="eyebrow">
+                    <span data-en="AUTONOVA / EXPERIENCE" data-sq="AUTONOVA / EKSPERIENCA">
+                        AUTONOVA / EXPERIENCE
+                    </span>
+                </div>
+                <h1 data-en="Make it yours" data-sq="Bëje tënden">
+                    Make it yours
+                </h1>
+                <p data-en="Plan your budget with our illustrative finance calculator." data-sq="Planifiko buxhetin me kalkulatorin demonstrativ të financimit.">
+                    Plan your budget with our illustrative finance calculator.
+                </p>
+            </section>
+            <section class="section split">
+                <form class="panel" id="finance-form">
+                    <h2>
+                        <span data-en="Finance calculator" data-sq="Kalkulator financimi">
+                            Finance calculator
+                        </span>
+                    </h2>
+                    <label class="field">
+                        <span data-en="Vehicle price (€)" data-sq="Çmimi (€)">
+                            Vehicle price (€)
+                        </span>
+                        <input id="fin-price" max="1000000" min="1" required="" type="number" value="35000"/>
+                    </label>
+                    <label class="field">
+                        <span data-en="Down payment (%)" data-sq="Parapagimi (%)">
+                            Down payment (%)
+                        </span>
+                        <input id="fin-deposit" max="100" min="0" required="" type="number" value="20"/>
+                    </label>
+                    <label class="field">
+                        <span data-en="Term (months)" data-sq="Afati (muaj)">
+                            Term (months)
+                        </span>
+                        <select id="fin-months">
+                            <option>
+                                24
+                            </option>
+                            <option>
+                                36
+                            </option>
+                            <option>
+                                48
+                            </option>
+                            <option selected="">
+                                60
+                            </option>
+                            <option>
+                                72
+                            </option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span data-en="Annual interest (%)" data-sq="Interesi vjetor (%)">
+                            Annual interest (%)
+                        </span>
+                        <input id="fin-rate" max="30" min="0" required="" step="0.1" type="number" value="5"/>
+                    </label>
+                </form>
+                <div aria-live="polite" class="panel finance-result" id="finance-result">
+                </div>
+            </section>
+            <section class="section service-band">
+                <div>
+                    <h2 data-en="Need guidance?" data-sq="Ke nevojë për këshillim?">
+                        Need guidance?
+                    </h2>
+                    <p data-en="This estimate is not a loan offer and excludes fees." data-sq="Kjo llogaritje nuk është ofertë kredie dhe nuk përfshin tarifa.">
+                        This estimate is not a loan offer and excludes fees.
+                    </p>
+                </div>
+                <a class="btn-primary" href="consultation.html">
+                    <span data-en="Request consultation" data-sq="Kërko konsultim">
+                        Request consultation
+                    </span>
+                </a>
+            </section>
+            <section class="section">
+                <h2>
+                    <span data-en="Example plans" data-sq="Plane shembull">
+                        Example plans
+                    </span>
+                </h2>
+                <div class="three-grid">
+                    <article class="panel">
+                        <h3>
+                            <span data-en="24 months" data-sq="24 muaj">
+                                24 months
+                            </span>
+                        </h3>
+                        <p>
+                            <span data-en="€1,000.00 monthly at 0% on €24,000 financed." data-sq="€1,000.00 në muaj me 0% për €24,000 financim.">
+                                €1,000.00 monthly at 0% on €24,000 financed.
+                            </span>
+                        </p>
+                    </article>
+                    <article class="panel">
+                        <h3>
+                            <span data-en="48 months" data-sq="48 muaj">
+                                48 months
+                            </span>
+                        </h3>
+                        <p>
+                            <span data-en="€500.00 monthly at 0% on €24,000 financed." data-sq="€500.00 në muaj me 0% për €24,000 financim.">
+                                €500.00 monthly at 0% on €24,000 financed.
+                            </span>
+                        </p>
+                    </article>
+                    <article class="panel">
+                        <h3>
+                            <span data-en="72 months" data-sq="72 muaj">
+                                72 months
+                            </span>
+                        </h3>
+                        <p>
+                            <span data-en="€333.33 monthly at 0% on €24,000 financed." data-sq="€333.33 në muaj me 0% për €24,000 financim.">
+                                €333.33 monthly at 0% on €24,000 financed.
+                            </span>
+                        </p>
+                    </article>
+                </div>
+            </section>
+        </main>
+        <footer class="nova-footer">
+            <div>
+                <strong>
+                    AUTONOVA
+                </strong>
+                <p data-en="Your next journey starts here." data-sq="Udhëtimi yt i radhës fillon këtu.">
+                    Your next journey starts here.
+                </p>
+            </div>
+            <div>
+                <a class="footer-link" href="../pages/vehicles.html">
+                    <span data-en="Explore inventory" data-sq="Eksploro katalogun">
+                        Explore inventory
+                    </span>
+                </a>
+                <a class="footer-link" href="../pages/contact.html">
+                    <span data-en="Contact us" data-sq="Na kontakto">
+                        Contact us
+                    </span>
+                </a>
+                <a class="footer-link" href="../pages/after-sales.html">
+                    <span data-en="After-sales" data-sq="Pas shitjes">
+                        After-sales
+                    </span>
+                </a>
+            </div>
+            <div>
+                <p data-en="Educational frontend project. Inventory and prices are illustrative." data-sq="Projekt frontend edukativ. Inventari dhe çmimet janë demonstrative.">
+                    Educational frontend project. Inventory and prices are illustrative.
+                </p>
+                <small>
+                    © 2026 AutoNova ·
+                    <a href="../PHOTO_CREDITS.html">
+                        <span data-en="Photo credits" data-sq="Burimet e fotove">
+                            Photo credits
+                        </span>
+                    </a>
+                </small>
+            </div>
+            <div class="footer-project-links">
+                <a class="footer-link" href="Vehicle_Gallery_UI.html">
+                    <span data-en="Gallery" data-sq="Galeria">
+                        Gallery
+                    </span>
+                </a>
+                <a class="footer-link" href="Certification_UI.html">
+                    <span data-en="Certifications" data-sq="Certifikimet">
+                        Certifications
+                    </span>
+                </a>
+                <a class="footer-link" href="Interactive_UI.html">
+                    <span data-en="Navigation demo" data-sq="Demonstrim navigimi">
+                        Navigation demo
+                    </span>
+                </a>
+            </div>
+        </footer>
+        <script src="../data/vehicles-data.js">
+        </script>
+        <script src="../data/categories-data.js">
+        </script>
+        <script src="../data/local-photos.js">
+        </script>
+        <script src="../data/photo-queries.js"></script>
+        <script src="../js/photo-loader.js"></script>
+        <script src="../js/main.js">
+        </script>
+        <script src="../js/financing-data.js">
+        </script>
+        <script src="../js/enhancements.js">
+        </script>
+    </body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Interactive UI | AutoNova</title>
+        <link rel="stylesheet" href="../css/styles.css">
+        <style>
+            .menu-toggle:focus-visible,
+            .nova-nav a:focus-visible,
+            .lang button:focus-visible {
+                outline: 3px solid #2563EB;
+                outline-offset: 4px;
+            }
+
+            .navigation-demo {
+                max-width: 860px;
+                margin: 32px auto;
+                padding: 24px;
+                background: #FFFFFF;
+                border: 1px solid #E2E8F0;
+                border-radius: 16px;
+                color: #14283F;
+            }
+
+            .navigation-demo li {
+                margin-bottom: 12px;
+            }
+
+            @media (max-width: 900px) {
+                .nova-nav.open {
+                    max-height: 70vh;
+                    overflow-y: auto;
+                    overscroll-behavior: contain;
+                }
+            }
+        </style>
+        <link rel="stylesheet" href="../css/interactive-accessibility.css">
+</head>
+    <body class="nova" data-page="interactive" data-root="../">
+        <a class="skip" href="#main">
+            <span data-en="Skip to content" data-sq="Kalo te përmbajtja">Skip to content</span>
+        </a>
+        <header class="nova-header">
+            <a class="brand" href="../index.html">
+                <strong>AUTO<span>NOVA</span></strong>
+                <small data-en="Every car, a journey that belongs to you." data-sq="Çdo makinë, një udhëtim që të përket.">
+                    Every car, a journey that belongs to you.
+                </small>
+            </a>
+            <button aria-expanded="false" aria-label="Menu" class="menu-toggle" type="button">
+                ☰
+            </button>
+            <nav aria-label="Main navigation" class="nova-nav">
+                <a href="../index.html">
+                    <span data-en="Home" data-sq="Kryefaqja">
+                        Home
+                    </span>
+                </a>
+                <a href="../pages/vehicles.html">
+                    <span data-en="Vehicles" data-sq="Automjetet">
+                        Vehicles
+                    </span>
+                </a>
+                <a href="../pages/categories.html">
+                    <span data-en="Categories" data-sq="Kategoritë">
+                        Categories
+                    </span>
+                </a>
+                <a href="../pages/compare.html">
+                    <span data-en="Compare" data-sq="Krahasimi">
+                        Compare
+                    </span>
+                </a>
+                <a href="../pages/financing.html">
+                    <span data-en="Financing" data-sq="Financimi">
+                        Financing
+                    </span>
+                </a>
+                <a href="../pages/about.html">
+                    <span data-en="About Us" data-sq="Rreth nesh">
+                        About Us
+                    </span>
+                </a>
+                <a href="../pages/contact.html">
+                    <span data-en="Contact" data-sq="Kontakt">
+                        Contact
+                    </span>
+                </a>
+                <a aria-label="Favorites" href="../pages/vehicles.html?favorites=1" id="favorites-link">
+                    ♡
+                    <span id="favorite-count">
+                        0
+                    </span>
+                </a>
+                <a href="Interactive_UI.html">
+                    <span data-en="Navigation demo" data-sq="Demo e navigimit">Navigation demo</span>
+                </a>
+            </nav>
+            <div class="lang">
+                <button data-lang="sq" type="button">
+                    AL
+                </button>
+                <button data-lang="en" type="button">
+                    EN
+                </button>
+            </div>
+        </header>
+        <main id="main" class="nova-main" tabindex="-1">
+            <section class="intro">
+                <p class="eyebrow">AUTONOVA / INTERACTIVE UI</p>
+                <h1 data-en="Accessible navigation" data-sq="Navigimi i aksesueshëm">Accessible navigation</h1>
+                <p data-en="Task 14 — responsive navigation and JavaScript interactions." data-sq="Detyra 14 — navigimi responsive dhe ndërveprimet me JavaScript.">Task 14 — responsive navigation and JavaScript interactions.</p>
+            </section>
+            <section class="navigation-demo">
+                <h2 data-en="Try the navigation" data-sq="Provo navigimin">Try the navigation</h2>
+                <ol>
+                    <li data-en="Resize the window to 900 px or less to reveal the mobile menu." data-sq="Zvogëlo gjerësinë e dritares në 900 px ose më pak për të shfaqur menunë mobile.">Resize the window to 900 px or less to reveal the mobile menu.</li>
+                    <li data-en="Use Tab to reach the menu button. Press Enter or Space to open it." data-sq="Përdor Tab për të arritur butonin e menusë. Shtyp Enter ose Space për ta hapur.">Use Tab to reach the menu button. Press Enter or Space to open it.</li>
+                    <li data-en="Focus moves to the first link. Use Tab and Shift + Tab to navigate." data-sq="Fokusi kalon te lidhja e parë. Përdor Tab dhe Shift + Tab për navigim.">Focus moves to the first link. Use Tab and Shift + Tab to navigate.</li>
+                    <li data-en="Press Escape to close the menu and restore focus to the menu button." data-sq="Shtyp Escape për të mbyllur menunë dhe për të rikthyer fokusin te butoni.">Press Escape to close the menu and restore focus to the menu button.</li>
+                    <li data-en="Follow a link to verify the active page indicator. Try the language buttons." data-sq="Ndiq një lidhje për të kontrolluar shënimin e faqes aktive. Provo butonat e gjuhës.">Follow a link to verify the active page indicator. Try the language buttons.</li>
+                </ol>
+                <a class="btn-primary" href="vehicles.html" data-en="Explore vehicles" data-sq="Eksploro automjetet">Explore vehicles</a>
+            </section>
+        </main>
+        <script src="../data/vehicles-data.js"></script>
+        <script src="../data/categories-data.js"></script>
+        <script src="../data/local-photos.js"></script>
+        <script src="../data/photo-queries.js"></script>
+        <script src="../js/photo-loader.js"></script>
+        <script src="../js/main.js"></script>
+        <script src="../js/enhancements.js"></script>
+    </body>
+</html>

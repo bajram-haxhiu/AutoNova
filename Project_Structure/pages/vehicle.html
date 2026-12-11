@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Vehicle details | AutoNova</title>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css">
+        <link rel="stylesheet" href="../css/styles.css">
+        <link rel="stylesheet" href="../css/interactive-accessibility.css">
+</head>
+    <body class="nova" data-root="../" data-page="vehicle">
+        <a class="skip" href="#main">
+            <span data-en="Skip to content" data-sq="Kalo te përmbajtja">Skip to content</span>
+        </a>
+        <header class="nova-header">
+            <a class="brand" href="../index.html">
+                <strong>AUTO<span>NOVA</span>
+                </strong>
+                <small data-en="Every car, a journey that belongs to you." data-sq="Çdo makinë, një udhëtim që të përket." >Every car, a journey that belongs to you.</small>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+            <nav class="nova-nav" aria-label="Main navigation">
+                <a href="../index.html" >
+                    <span data-en="Home" data-sq="Kryefaqja" >Home</span>
+                </a>
+                <a href="../pages/vehicles.html" aria-current="page">
+                    <span data-en="Vehicles" data-sq="Automjetet" >Vehicles</span>
+                </a>
+                <a href="../pages/categories.html" >
+                    <span data-en="Categories" data-sq="Kategoritë" >Categories</span>
+                </a>
+                <a href="../pages/compare.html" >
+                    <span data-en="Compare" data-sq="Krahasimi" >Compare</span>
+                </a>
+                <a href="../pages/financing.html" >
+                    <span data-en="Financing" data-sq="Financimi" >Financing</span>
+                </a>
+                <a href="../pages/about.html" >
+                    <span data-en="About Us" data-sq="Rreth nesh" >About Us</span>
+                </a>
+                <a href="../pages/contact.html" >
+                    <span data-en="Contact" data-sq="Kontakt" >Contact</span>
+                </a>
+                <a href="../pages/vehicles.html?favorites=1" id="favorites-link" aria-label="Favorites">♡ <span id="favorite-count">0</span>
+                </a>
+            </nav>
+            <div class="lang">
+                <button data-lang="sq" type="button">AL</button>
+                <button data-lang="en" type="button">EN</button>
+            </div>
+        </header>
+        <main id="main" class="nova-main">
+            <section class="intro">
+                <div class="eyebrow">AUTONOVA / EXPERIENCE</div>
+                <h1 data-en="Vehicle details" data-sq="Detajet e automjetit">Vehicle details</h1>
+                <p data-en="Explore specifications, equipment and estimated pricing." data-sq="Eksploro specifikimet, pajisjet dhe çmimet orientuese.">Explore specifications, equipment and estimated pricing.</p>
+                <a class="btn-secondary" href="vehicles.html" data-en="Back to catalog" data-sq="Kthehu në katalog">Back to catalog</a>
+            </section>
+            <section class="section" id="detail" aria-label="Vehicle details">
+                <noscript>Enable JavaScript to view vehicle details. / Aktivizo JavaScript për të parë detajet.</noscript>
+            </section>
+        </main>
+        <footer class="nova-footer">
+            <div>
+                <strong>AUTONOVA</strong>
+                <p data-en="Your next journey starts here." data-sq="Udhëtimi yt i radhës fillon këtu." >Your next journey starts here.</p>
+            </div>
+            <div>
+                <a class="footer-link" href="../pages/vehicles.html">
+                    <span data-en="Explore inventory" data-sq="Eksploro katalogun" >Explore inventory</span>
+                </a>
+                <a class="footer-link" href="../pages/contact.html">
+                    <span data-en="Contact us" data-sq="Na kontakto" >Contact us</span>
+                </a>
+                <a class="footer-link" href="../pages/after-sales.html">
+                    <span data-en="After-sales" data-sq="Pas shitjes" >After-sales</span>
+                </a>
+            </div>
+            <div>
+                <p data-en="Educational frontend project. Inventory and prices are illustrative." data-sq="Projekt frontend edukativ. Inventari dhe çmimet janë demonstrative." >Educational frontend project. Inventory and prices are illustrative.</p>
+                <small>© 2026 AutoNova · <a href="../PHOTO_CREDITS.html">
+                        <span data-en="Photo credits" data-sq="Burimet e fotove" >Photo credits</span>
+                    </a>
+                </small>
+            </div>
+            <div class="footer-project-links">
+        <a class="footer-link" href="Vehicle_Gallery_UI.html"><span data-en="Gallery" data-sq="Galeria">Gallery</span></a>
+        <a class="footer-link" href="Certification_UI.html"><span data-en="Certifications" data-sq="Certifikimet">Certifications</span></a>
+        <a class="footer-link" href="Interactive_UI.html"><span data-en="Navigation demo" data-sq="Demonstrim navigimi">Navigation demo</span></a>
+    </div>
+</footer>
+        <script src="../data/vehicles-data.js"></script>
+        <script src="../data/categories-data.js"></script>
+        <script src="../data/local-photos.js"></script>
+        <script src="../data/photo-queries.js"></script>
+        <script src="../js/photo-loader.js"></script>
+        <script src="../js/main.js"></script>
+        <script src="../js/vehicle-detail.js"></script>
+        <script src="../js/enhancements.js"></script>
+    </body>
+</html>

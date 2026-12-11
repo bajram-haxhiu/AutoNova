@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Certifications | AutoNova</title>
+        <link rel="stylesheet" href="../css/styles.css">
+        <style>
+            .cert-panel {
+                padding: 1.5rem;
+                background: #fff;
+                border: 1px solid #dce5ef;
+                border-radius: 14px;
+                margin-bottom: 1rem;
+            }
+            .cert-panel select {
+                display: block;
+                width: 100%;
+                max-width: 480px;
+                padding: 0.75rem;
+                margin: 0.5rem 0 1rem;
+                border: 1px solid #94a3b8;
+                border-radius: 8px;
+                color: #14283f;
+                background: #fff;
+            }
+            .cert-status {
+                padding: 1rem;
+                background: #fff8e8;
+                border: 1px solid #e4c77b;
+                border-radius: 8px;
+                color: #713f12;
+            }
+            .cert-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+                gap: 1rem;
+            }
+            .cert-grid dt {
+                font-weight: 600;
+                color: #14283f;
+            }
+            .cert-grid dd {
+                margin: 0.25rem 0 0;
+                overflow-wrap: anywhere;
+            }
+            .cert-panel :focus-visible {
+                outline: 3px solid #2563eb;
+                outline-offset: 3px;
+            }
+        </style>
+        <link rel="stylesheet" href="../css/interactive-accessibility.css">
+</head>
+    <body class="nova" data-root="../" data-page="certifications">
+        <a class="skip" href="#main">
+            <span data-en="Skip to content" data-sq="Kalo te përmbajtja">Skip to content</span>
+        </a>
+        <header class="nova-header">
+            <a class="brand" href="../index.html">
+                <strong>AUTO<span>NOVA</span>
+                </strong>
+                <small data-en="Every car, a journey that belongs to you." data-sq="Çdo makinë, një udhëtim që të përket." >Every car, a journey that belongs to you.</small>
+            </a>
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+            <nav class="nova-nav" aria-label="Main navigation">
+                <a href="../index.html" >
+                    <span data-en="Home" data-sq="Kryefaqja" >Home</span>
+                </a>
+                <a href="../pages/vehicles.html">
+                    <span data-en="Vehicles" data-sq="Automjetet" >Vehicles</span>
+                </a>
+                <a href="../pages/categories.html" >
+                    <span data-en="Categories" data-sq="Kategoritë" >Categories</span>
+                </a>
+                <a href="../pages/compare.html" >
+                    <span data-en="Compare" data-sq="Krahasimi" >Compare</span>
+                </a>
+                <a href="../pages/financing.html" >
+                    <span data-en="Financing" data-sq="Financimi" >Financing</span>
+                </a>
+                <a href="../pages/about.html" >
+                    <span data-en="About Us" data-sq="Rreth nesh" >About Us</span>
+                </a>
+                <a href="../pages/contact.html" >
+                    <span data-en="Contact" data-sq="Kontakt" >Contact</span>
+                </a>
+                <a href="../pages/vehicles.html?favorites=1" id="favorites-link" aria-label="Favorites">♡ <span id="favorite-count">0</span>
+                </a>
+            </nav>
+            <div class="lang">
+                <button data-lang="sq" type="button">AL</button>
+                <button data-lang="en" type="button">EN</button>
+            </div>
+        </header>
+        <main id="main" class="nova-main">
+            <section class="intro">
+                <div class="eyebrow">AUTONOVA / DOCUMENTATION</div>
+                <h1 data-en="Certifications and testing" data-sq="Certifikimet dhe testimi">Certifications and testing</h1>
+                <p data-en="Only documented and reviewed claims are published." data-sq="Publikohen vetëm pretendime të dokumentuara dhe të kontrolluara.">Only documented and reviewed claims are published.</p>
+                <a class="btn-secondary" href="vehicles.html" data-en="Back to catalog" data-sq="Kthehu në katalog">Back to catalog</a>
+            </section>
+            <section class="section">
+                <div class="cert-panel">
+                    <label for="cert-vehicle" data-en="Select a vehicle" data-sq="Përzgjidh automjetin">Select a vehicle</label>
+                    <select id="cert-vehicle"></select>
+                    <a id="cert-detail" class="btn-secondary" hidden data-en="Vehicle details" data-sq="Detajet e automjetit">Vehicle details</a>
+                </div>
+                <div id="cert-results" aria-live="polite" aria-atomic="true">
+                    <p class="cert-status">Documentation not confirmed. / Dokumentacioni i pakonfirmuar.</p>
+                </div>
+                <noscript>Enable JavaScript to select a vehicle. / Aktivizo JavaScript për të zgjedhur automjetin.</noscript>
+            </section>
+        </main>
+        <footer class="nova-footer">
+            <div>
+                <strong>AUTONOVA</strong>
+                <p data-en="Your next journey starts here." data-sq="Udhëtimi yt i radhës fillon këtu." >Your next journey starts here.</p>
+            </div>
+            <div>
+                <a class="footer-link" href="../pages/vehicles.html">
+                    <span data-en="Explore inventory" data-sq="Eksploro katalogun" >Explore inventory</span>
+                </a>
+                <a class="footer-link" href="../pages/contact.html">
+                    <span data-en="Contact us" data-sq="Na kontakto" >Contact us</span>
+                </a>
+                <a class="footer-link" href="../pages/after-sales.html">
+                    <span data-en="After-sales" data-sq="Pas shitjes" >After-sales</span>
+                </a>
+            </div>
+            <div>
+                <p data-en="Educational frontend project. Inventory and prices are illustrative." data-sq="Projekt frontend edukativ. Inventari dhe çmimet janë demonstrative." >Educational frontend project. Inventory and prices are illustrative.</p>
+                <small>© 2026 AutoNova · <a href="../PHOTO_CREDITS.html">
+                        <span data-en="Photo credits" data-sq="Burimet e fotove" >Photo credits</span>
+                    </a>
+                </small>
+            </div>
+            <div class="footer-project-links">
+        <a class="footer-link" href="Vehicle_Gallery_UI.html"><span data-en="Gallery" data-sq="Galeria">Gallery</span></a>
+        <a class="footer-link" href="Certification_UI.html"><span data-en="Certifications" data-sq="Certifikimet">Certifications</span></a>
+        <a class="footer-link" href="Interactive_UI.html"><span data-en="Navigation demo" data-sq="Demonstrim navigimi">Navigation demo</span></a>
+    </div>
+</footer>
+        <script src="../data/vehicles-data.js"></script>
+        <script src="../data/local-photos.js"></script>
+        <script src="../data/photo-queries.js"></script>
+        <script src="../js/photo-loader.js"></script>
+        <script src="../js/main.js"></script>
+        <script>
+            (() => {
+                "use strict";
+
+                // Add records only after a human has reviewed the actual evidence.
+                const approvedDocuments = [];
+                const cars = Array.isArray(window.VEHICLES) ? window.VEHICLES : [];
+                const select = document.getElementById("cert-vehicle");
+                const results = document.getElementById("cert-results");
+                const detail = document.getElementById("cert-detail");
+                const tr = (en, sq) => document.documentElement.lang === "sq" ? sq : en;
+                const required = [
+                    "documentId", "documentTitle", "documentType", "sourceName",
+                    "sourceUrl", "issuedDate", "reviewedDate", "scope", "vehicleId",
+                    "brand", "model", "variant", "claimSq", "claimEn", "evidenceLocator"
+                ];
+
+                function validDate(value) {
+                    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+                        return false;
+                    }
+                    const date = new Date(value + "T00:00:00Z");
+                    return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+                }
+
+                function eligible(record, car) {
+                    if (!record || record.verified !== true || !car) {
+                        return false;
+                    }
+                    if (!required.every(key => typeof record[key] === "string" && record[key].trim())) {
+                        return false;
+                    }
+                    if (!validDate(record.issuedDate) || !validDate(record.reviewedDate) ||
+                        record.reviewedDate < record.issuedDate ||
+                        record.reviewedDate > new Date().toISOString().slice(0, 10)) {
+                        return false;
+                    }
+                    try {
+                        if (new URL(record.sourceUrl).protocol !== "https:") {
+                            return false;
+                        }
+                    } catch {
+                        return false;
+                    }
+                    // A model label alone is not proof of a particular trim or variant.
+                    if (record.vehicleId !== String(car.id) || record.brand !== car.brand ||
+                        record.model !== car.model || record.year !== car.year ||
+                        typeof car.variant !== "string" || !car.variant.trim() ||
+                        record.variant !== car.variant) {
+                        return false;
+                    }
+                    if (record.scope === "model") {
+                        return true;
+                    }
+                    return record.scope === "vehicle" &&
+                        typeof car.vehicleIdentifier === "string" && car.vehicleIdentifier.trim() !== "" &&
+                        record.vehicleIdentifier === car.vehicleIdentifier;
+                }
+
+                function element(tag, text, className) {
+                    const node = document.createElement(tag);
+                    node.textContent = text;
+                    if (className) {
+                        node.className = className;
+                    }
+                    return node;
+                }
+
+                function field(list, label, value) {
+                    const wrapper = document.createElement("div");
+                    wrapper.append(element("dt", label), element("dd", value));
+                    list.append(wrapper);
+                }
+
+                function documentCard(record, car) {
+                    const article = element("article", "", "cert-panel");
+                    article.append(element("h3", record.documentTitle));
+                    article.append(element("p", tr(record.claimEn, record.claimSq)));
+                    const fields = element("dl", "", "cert-grid");
+                    field(fields, tr("Document ID", "ID e dokumentit"), record.documentId);
+                    field(fields, tr("Document type", "Lloji i dokumentit"), record.documentType);
+                    field(fields, tr("Source", "Burimi"), record.sourceName);
+                    field(fields, tr("Issue date", "Data e dokumentit"), record.issuedDate);
+                    field(fields, tr("Review date", "Data e kontrollit"), record.reviewedDate);
+                    field(fields, tr("Coverage", "Mbulimi"), record.scope === "model" ?
+                        tr("Model only — not an individual vehicle", "Vetëm modeli — jo automjeti individual") :
+                        tr("Individual vehicle", "Automjet individual"));
+                    field(fields, tr("Model and variant", "Modeli dhe varianti"),
+                        `${car.brand} ${car.model} · ${record.variant} · ${car.year}`);
+                    field(fields, tr("Evidence reference", "Referenca e provës"), record.evidenceLocator);
+                    const link = element("a", tr("View source document", "Shiko dokumentin burimor"));
+                    link.href = record.sourceUrl;
+                    article.append(fields, link);
+                    return article;
+                }
+
+                function render() {
+                    results.replaceChildren();
+                    const car = cars.find(item => String(item.id) === select.value);
+                    detail.hidden = !car;
+                    if (!car) {
+                        detail.removeAttribute("href");
+                        results.append(element("p", tr("No vehicle selected or ID not found.",
+                            "Nuk është zgjedhur automjet ose ID-ja nuk u gjet."), "cert-status"));
+                        return;
+                    }
+                    detail.href = "vehicle.html?id=" + encodeURIComponent(car.id);
+                    results.append(element("h2", `${car.brand} ${car.model} · ${car.year}`));
+                    const records = approvedDocuments.filter(record => eligible(record, car));
+                    if (records.length) {
+                        records.forEach(record => results.append(documentCard(record, car)));
+                        return;
+                    }
+                    const panel = element("article", "", "cert-panel");
+                    panel.append(element("h3", tr("Documentation not confirmed", "Dokumentacioni i pakonfirmuar"), "cert-status"));
+                    const missing = tr("Information missing / unconfirmed", "Informacioni mungon / i pakonfirmuar");
+                    const fields = element("dl", "", "cert-grid");
+                    field(fields, tr("Document", "Dokumenti"), missing);
+                    field(fields, tr("Source", "Burimi"), missing);
+                    field(fields, tr("Date", "Data"), missing);
+                    field(fields, tr("Document coverage", "Mbulimi i dokumentit"), missing);
+                    panel.append(fields, element("p", tr(
+                        "No approved evidence is available. This does not mean the vehicle failed a test.",
+                        "Nuk ka prova të miratuara. Kjo nuk do të thotë se automjeti ka dështuar në test.")));
+                    results.append(panel);
+                }
+
+                function populate() {
+                    const previous = select.value;
+                    select.replaceChildren(new Option(tr("Choose a model", "Zgjidh modelin"), ""));
+                    cars.forEach(car => select.add(new Option(`${car.brand} ${car.model} (${car.year})`, String(car.id))));
+                    select.value = previous;
+                }
+
+                populate();
+                const requested = new URLSearchParams(location.search).get("id");
+                if (requested !== null) {
+                    select.value = requested;
+                } else if (cars.length) {
+                    select.value = String(cars[0].id);
+                }
+                select.addEventListener("change", () => {
+                    const url = new URL(location.href);
+                    if (select.value) {
+                        url.searchParams.set("id", select.value);
+                    } else {
+                        url.searchParams.delete("id");
+                    }
+                    history.replaceState(null, "", url);
+                    render();
+                });
+                document.addEventListener("nova:language", () => {
+                    populate();
+                    render();
+                });
+                render();
+            })();
+        </script>
+    </body>
+</html>

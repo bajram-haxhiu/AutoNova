@@ -1,0 +1,21 @@
+/* Task 14: accessible navigation on all pages. */
+.menu-toggle:focus-visible,
+.nova-nav a:focus-visible,
+.lang button:focus-visible,
+.footer-project-links a:focus-visible {
+    outline: 3px solid #2563EB;
+    outline-offset: 4px;
+}
+
+.footer-project-links a[aria-current="page"] {
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .nova-nav.open {
+        max-height: 70vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+}

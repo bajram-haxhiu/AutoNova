@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="sq">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>AutoNova | Kontrolli i fotografive</title>
+    <style>
+        body {font:16px Arial,sans-serif; background:#f5f7fa; color:#14283f; margin:24px;}
+        #grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+        article {background:white;padding:14px;border-radius:12px;}
+        img {width:100%;aspect-ratio:16/10;object-fit:contain;background:#e2e8f0;}
+        a {color:#2563eb;} small {display:block;overflow-wrap:anywhere;}
+    </style>
+</head>
+<body data-root="">
+    <h1>AutoNova – Kontrolli i fotografive</h1>
+    <p>Kontrollo modelin, gjeneratën, karrocerinë dhe burimin e çdo fotografie. Fotot janë ilustruese, jo prova të inventarit real. Fotot e gjetura automatikisht duhen verifikuar para publikimit.</p>
+    <p id="status"></p>
+    <div id="grid"></div>
+    <script src="data/vehicles-data.js"></script>
+    <script src="data/local-photos.js"></script>
+    <script src="data/photo-queries.js"></script>
+    <script src="js/photo-loader.js"></script>
+    <script>
+        const grid = document.getElementById('grid');
+        document.getElementById('status').textContent = `${VEHICLES.filter(car => NOVA_LOCAL_PHOTOS.includes(car.photo)).length}/${VEHICLES.length} fotografi kryesore të ruajtura lokalisht.`;
+        for (const car of VEHICLES) {
+            const card = document.createElement('article');
+            const title = document.createElement('h3');
+            title.textContent = `${car.brand} ${car.model} (${car.year})`;
+            const img = document.createElement('img');
+            img.loading = 'lazy';
+            img.alt = 'Fotografi ilustruese e modelit';
+            const source = document.createElement('a');
+            source.href = NovaPhotos.searchLink(car.photo);
+            source.textContent = 'Kërko fotografi në Wikimedia Commons';
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            const credit = document.createElement('small');
+            card.append(title, img, source, credit);
+            grid.append(card);
+            NovaPhotos.lazy(img, () => NovaPhotos.load(img, car.photo, entry => {
+                source.href = entry.source || NovaPhotos.searchLink(car.photo);
+                source.textContent = 'Burimi i fotografisë';
+                credit.textContent = [entry.author, entry.license, entry.title].filter(Boolean).join(' | ');
+            }, () => {
+                img.src = 'assets/images/vehicles/concept-fallback.svg';
+                credit.textContent = 'Nuk u gjet fotografi e përshtatshme.';
+            }));
+        }
+    </script>
+</body>
+</html>
