@@ -76,6 +76,3 @@ Mund te hapesh `index.html` direkt me Chrome, Edge ose Firefox. Megjithate, gjat
 - Kontrollo qe skedari `css/styles.css` ngarkohet.
 - Hap Developer Tools ne shfletues (`F12`) dhe kontrollo Console.
 - Mbaji emrat dhe rruget e skedareve te njejta kur shton kod ne detyrat e ardhshme.
-
-## 7. Shenim
-Ky eshte skeleti fillestar i projektit. Skedaret permbajne strukture baze ose komente orientuese; funksionalitetet dhe dizajni do te shtohen gradualisht ne detyrat pasuese.
