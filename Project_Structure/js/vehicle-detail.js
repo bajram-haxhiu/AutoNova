@@ -26,7 +26,7 @@
     };
 
     // Date of this demonstration detail-page revision, not a verified inventory date.
-    const detailRevision = '2026-12-03';
+    const detailRevision = '2026-12-17';
 
     function escapeHtml(value) {
         return String(value ?? '').replace(/[&<>"']/g, character => ({
@@ -203,7 +203,7 @@
         const id = encodeURIComponent(c.id);
         const liked = N.favorites().includes(c.id);
         const description = c.description ? tr(c.description.en, c.description.sq) : unknown();
-        const related = N.cars.filter(item => item.id !== c.id && item.category === c.category).slice(0, 3);
+        const related = N.cars.filter(item => item.id !== c.id && item.collection === c.collection).slice(0, 3);
         const price = Number.isFinite(c.price) ? `${N.money(c.price)} (EUR)` : unknown();
         document.title = `${N.name(c)} | AutoNova`;
 
@@ -215,7 +215,7 @@
                         <span class="photo-label">${tr('Illustrative photo', 'Foto ilustruese')}</span>
                     </div>
                     ${renderGallery(c)}
-                    <p class="notice">${c.photo ? tr('Photo represents the model family, not the exact vehicle.', 'Fotoja përfaqëson familjen e modelit, jo automjetin konkret.') : tr('Vehicle photograph pending.', 'Fotografia e automjetit në pritje.')}</p>
+                    <p class="notice">${c.photo ? tr('AI-assisted illustrative image; model details and color may differ from the listing.', 'Imazh ilustrues i përpunuar me AI; detajet e modelit dhe ngjyra mund të ndryshojnë nga listimi.') : tr('Vehicle photograph pending.', 'Fotografia e automjetit në pritje.')}</p>
                 </div>
                 <div class="panel">
                     <div class="eyebrow">${escapeHtml(N.label(c.category))}</div>

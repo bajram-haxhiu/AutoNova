@@ -14,7 +14,7 @@
 </head>
 <body data-root="">
     <h1>AutoNova – Kontrolli i fotografive</h1>
-    <p>Kontrollo modelin, gjeneratën, karrocerinë dhe burimin e çdo fotografie. Fotot janë ilustruese, jo prova të inventarit real. Fotot e gjetura automatikisht duhen verifikuar para publikimit.</p>
+    <p>Kontrollo modelin, gjeneratën, karrocerinë dhe burimin e çdo fotografie. Fotot janë ilustruese, jo prova të inventarit real. Imazhet e katalogut janë ilustruese, të gjeneruara ose përpunuara me AI.</p>
     <p id="status"></p>
     <div id="grid"></div>
     <script src="data/vehicles-data.js"></script>
@@ -31,17 +31,13 @@
             const img = document.createElement('img');
             img.loading = 'lazy';
             img.alt = 'Fotografi ilustruese e modelit';
-            const source = document.createElement('a');
-            source.href = NovaPhotos.searchLink(car.photo);
-            source.textContent = 'Kërko fotografi në Wikimedia Commons';
-            source.target = '_blank';
-            source.rel = 'noopener noreferrer';
+            const source = document.createElement('span');
+            source.textContent = 'Imazh ilustrues i katalogut';
             const credit = document.createElement('small');
             card.append(title, img, source, credit);
             grid.append(card);
             NovaPhotos.lazy(img, () => NovaPhotos.load(img, car.photo, entry => {
-                source.href = entry.source || NovaPhotos.searchLink(car.photo);
-                source.textContent = 'Burimi i fotografisë';
+                source.textContent = 'Imazh ilustrues, i përpunuar me AI';
                 credit.textContent = [entry.author, entry.license, entry.title].filter(Boolean).join(' | ');
             }, () => {
                 img.src = 'assets/images/vehicles/concept-fallback.svg';

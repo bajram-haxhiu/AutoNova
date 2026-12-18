@@ -50,6 +50,7 @@ window.Nova = (() => {
         Bluetooth: 'Bluetooth',
         'Cruise control': 'Kontroll shpejtësie',
         Eco: 'Elektrike dhe hibride',
+        Wagon: 'Karavan',
         Sedan: 'Sedan',
         SUV: 'SUV'
     };
@@ -58,8 +59,7 @@ window.Nova = (() => {
         if (value === null || value === undefined || value === '') {
             return tr('Not verified', 'Pa konfirmim');
         }
-        const category = window.CATEGORIES?.find(c => c.key === value);
-        return category ? tr(category.en, category.sq) : tr(value, words[value] || value);
+        return tr(value, words[value] || value);
     }
 
     function money(value) {
@@ -107,6 +107,10 @@ window.Nova = (() => {
             img.title = [credit.title, credit.author, credit.license, credit.source].filter(Boolean).join(' | ');
             if (badge) {
                 badge.replaceChildren();
+                if (credit.illustrative) {
+                    badge.textContent = tr('Illustrative image', 'Imazh ilustrues');
+                    return;
+                }
                 const link = document.createElement('a');
                 link.textContent = tr('Illustrative model photo', 'Foto ilustruese e modelit');
                 link.href = credit.source || window.NovaPhotos.searchLink(id);
@@ -131,7 +135,7 @@ window.Nova = (() => {
 
     function favorites() {
         const saved = read('nova-favorites', []);
-        return Array.isArray(saved) ? saved : [];
+        return Array.isArray(saved) ? [...new Set(saved.map(String).filter(id => cars.some(car => car.id === id)))] : [];
     }
 
     function toggleFavorite(id) {

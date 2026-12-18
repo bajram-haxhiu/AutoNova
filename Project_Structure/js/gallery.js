@@ -12,6 +12,13 @@
     const cars = window.VEHICLES || [];
     const tr = (en, sq) => N ? N.tr(en, sq) : sq;
     const grid = document.getElementById('gallery-grid');
+
+    const creditsPanel = document.createElement('details');
+    const creditsSummary = document.createElement('summary');
+    const creditsList = document.createElement('ul');
+
+    creditsPanel.className = 'panel';
+    creditsPanel.append(creditsSummary, creditsList);
     const filter = document.getElementById('gallery-model');
     const status = document.getElementById('gallery-status');
     const image = document.getElementById('gallery-full-image');
@@ -31,49 +38,82 @@
         carId: car.id,
         title: `${car.brand} ${car.model}`,
         category: 'exterior',
-        source: window.NovaPhotos.credits[car.photo]?.source || (window.NovaPhotos.queries[car.photo]?.original ? window.NovaPhotos.originalSource(car.photo) : window.NovaPhotos.searchLink(car.photo))
+        source: null,
+        illustrative: true
     }));
 
     // Source descriptions identify these cabins; final approval is pending.
-    const interior = [
-        {
-            photo: 17197777,
-            carId: '1',
-            title: 'Mercedes-Benz C-Class',
-            category: 'interior',
-            source: 'https://www.pexels.com/photo/interior-of-a-mercedes-benz-c-class-17197777/'
-        },
-        {
-            photo: 35736785,
-            carId: '13',
-            title: 'Tesla Model 3',
-            category: 'interior',
-            source: 'https://www.pexels.com/photo/tesla-model-3-interior-with-navigation-screen-35736785/'
-        },
-        {
-            photo: 9031691,
-            carId: null,
-            title: 'Toyota',
-            category: 'interior',
-            source: 'https://www.pexels.com/photo/interior-of-a-modern-toyota-vehicle-9031691/'
-        }
-    ];
-
-    // Existing showroom photographs from MEDIA_CREDITS.md.
+   const interior = [
+    {
+        path: '../assets/images/interiors/bmw-330i.webp',
+        carId: '3',
+        title: 'BMW 330i',
+        category: 'interior',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/interiors/golf-6.webp',
+        carId: '63',
+        title: 'Volkswagen Golf 6',
+        category: 'interior',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/interiors/tesla-model-3.webp',
+        carId: '13',
+        title: 'Tesla Model 3',
+        category: 'interior',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/interiors/bmw-x6.webp',
+        carId: '59',
+        title: 'BMW X6',
+        category: 'interior',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/interiors/chevrolet-camaro.webp',
+        carId: '99',
+        title: 'Chevrolet Camaro',
+        category: 'interior',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/interiors/passat-variant.webp',
+        carId: '128',
+        title: 'Volkswagen Passat Variant',
+        category: 'interior',
+        illustrative: true
+    }
+];
+    // Match the current homepage showroom gallery.
     const showroom = [
-        {
-            photo: 25857424,
-            title: 'Omar Ramadan / Pexels',
-            category: 'showroom',
-            source: 'https://www.pexels.com/photo/cars-at-a-car-dealership-25857424/'
-        },
-        {
-            photo: 9702396,
-            title: 'Matheus Bertelli / Pexels',
-            category: 'showroom',
-            source: 'https://www.pexels.com/photo/expensive-cars-on-auto-show-9702396/'
-        }
-    ];
+    {
+        path: '../assets/images/showroom/showroom-main.png',
+        title: 'Salloni kryesor',
+        category: 'showroom',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/showroom/showroom-interior.png',
+        title: 'Ambienti i konsultimit',
+        category: 'showroom',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/showroom/showroom-reception.png',
+        title: 'Recepsioni',
+        category: 'showroom',
+        illustrative: true
+    },
+    {
+        path: '../assets/images/showroom/showroom-delivery.webp',
+        title: 'Zona e dorëzimit',
+        category: 'showroom',
+        illustrative: true
+    }
+];
 
     const entries = [...exterior, ...interior, ...showroom];
     let category = 'all';
@@ -84,14 +124,15 @@
     let oldOverflow = '';
 
     function categoryLabel(value) {
-        const labels = {
-            all: tr('All photographs', 'Të gjitha fotografitë'),
-            exterior: tr('Exterior', 'Pjesa e jashtme'),
-            interior: tr('Interior', 'Kabina'),
-            showroom: tr('Showroom', 'Salloni')
-        };
-        return labels[value];
-    }
+    const labels = {
+        all: tr('All photographs', 'Të gjitha'),
+        exterior: tr('Exterior', 'Eksterieri'),
+        interior: tr('Interior', 'Interieri'),
+        showroom: tr('Showroom', 'Ambientet e sallonit')
+    };
+
+    return labels[value];
+}
 
     function setPhoto(element, entry, width, failed) {
         element.hidden = false;
@@ -99,12 +140,24 @@
         element.novaPhotoTicket = null;
         element.onerror = null;
         element.onload = null;
+        if (entry.path) {
+            element.onerror = failed;
+            element.src = entry.path;
+            return;
+        }
         window.NovaPhotos.lazy(element, () => window.NovaPhotos.load(element, entry.photo, credit => {
             element.title = [credit.title, credit.author, credit.license, credit.source].filter(Boolean).join(' | ');
             if (credit.source) {
                 entry.source = credit.source;
-                const link = element.closest('.gallery-card')?.querySelector('.gallery-card-content a');
-                if (link) link.href = credit.source;
+                const link = entry.creditLink;
+                if (link) {
+                    link.href = credit.source;
+                    link.textContent = [
+                        entry.title,
+                        credit.author,
+                        credit.license
+                    ].filter(Boolean).join(' | ');
+                }
             }
         }, () => {
             element.hidden = true;
@@ -142,12 +195,19 @@
         type.textContent = categoryLabel(entry.category);
         const title = document.createElement('h3');
         title.textContent = entry.title;
-        const source = document.createElement('a');
-        source.href = entry.source;
-        source.target = '_blank';
-        source.rel = 'noopener noreferrer';
-        source.textContent = tr('Photo source', 'Burimi i fotos');
-        content.append(type, title, source);
+        const source = document.createElement(entry.source ? 'a' : 'span');
+        if (entry.source) {
+            source.href = entry.source;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+        }
+        source.textContent = entry.illustrative ? tr('Illustrative image', 'Imazh ilustrues') : entry.title;
+        content.append(type, title);
+
+        const creditItem = document.createElement('li');
+        creditItem.append(source);
+        creditsList.append(creditItem);
+        entry.creditLink = source;
         if (entry.carId) {
             const detail = document.createElement('a');
             detail.href = `vehicle.html?id=${encodeURIComponent(entry.carId)}`;
@@ -168,6 +228,8 @@
             button.textContent = categoryLabel(button.dataset.galleryCategory);
             button.setAttribute('aria-pressed', String(button.dataset.galleryCategory === category));
         });
+        creditsSummary.textContent = tr('Image licenses', 'Licencat e fotografive');
+        creditsList.replaceChildren();
         grid.replaceChildren(...visible.map(makeCard));
         status.textContent = visible.length
             ? `${visible.length} ${tr('photographs', 'fotografi')}`

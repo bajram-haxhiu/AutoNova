@@ -85,11 +85,7 @@
         </header>
         <main class="nova-main" id="main">
             <section class="intro">
-                <div class="eyebrow">
-                    <span data-en="AUTONOVA / EXPERIENCE" data-sq="AUTONOVA / EKSPERIENCA">
-                        AUTONOVA / EXPERIENCE
-                    </span>
-                </div>
+                
                 <h1 data-en="Contact AutoNova" data-sq="Kontakto AutoNova">
                     Contact AutoNova
                 </h1>
@@ -97,8 +93,9 @@
                     Let’s talk about your next vehicle.
                 </p>
             </section>
-            <section class="section split">
-                <div class="panel">
+            <section class="section contact-layout">
+            <div class="contact-left">
+            <div class="panel">
                     <h2>
                         <span data-en="Let us help" data-sq="Na lejo të të ndihmojmë">
                             Let us help
@@ -113,8 +110,40 @@
                         </span>
                     </a>
                 </div>
-                <form class="panel demo-form">
-                    <label class="field">
+
+        <div class="panel contact-location">
+
+            <h2 data-en="Find us on the map"
+                data-sq="Na gjeni në hartë">
+                Na gjeni në hartë
+            </h2>
+
+            <p data-en="Tirana, Albania"
+               data-sq="Tiranë, Shqipëri">
+                Tiranë, Shqipëri
+            </p>
+
+            <iframe
+                class="contact-map"
+                src="https://maps.google.com/maps?q=Tirana%2C%20Albania&z=13&output=embed"
+                title="Harta e Tiranës"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+            <a class="btn-primary map-button"
+               href="https://www.google.com/maps/search/?api=1&query=Tirana%2C%20Albania"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-en="Open in Google Maps"
+               data-sq="Hap në Google Maps">
+                Hap në Google Maps
+            </a>
+
+        </div>
+    </div>
+
+    <form class="panel demo-form">                    <label class="field">
                         <span data-en="Full name" data-sq="Emri i plotë">
                             Full name
                         </span>
@@ -234,16 +263,11 @@
                 </a>
             </div>
             <div>
-                <p data-en="Educational frontend project. Inventory and prices are illustrative." data-sq="Projekt frontend edukativ. Inventari dhe çmimet janë demonstrative.">
-                    Educational frontend project. Inventory and prices are illustrative.
+                <p data-en="AutoNova – Demonstration automotive platform." data-sq=" AutoNova – Platformë demonstrative për automjete.">
+                    AutoNova – Demonstration automotive platform.
                 </p>
                 <small>
-                    © 2026 AutoNova ·
-                    <a href="../PHOTO_CREDITS.html">
-                        <span data-en="Photo credits" data-sq="Burimet e fotove">
-                            Photo credits
-                        </span>
-                    </a>
+                    © 2026 AutoNova 
                 </small>
             </div>
             <div class="footer-project-links">
@@ -257,11 +281,7 @@
                         Certifications
                     </span>
                 </a>
-                <a class="footer-link" href="Interactive_UI.html">
-                    <span data-en="Navigation demo" data-sq="Demonstrim navigimi">
-                        Navigation demo
-                    </span>
-                </a>
+                
             </div>
         </footer>
         <script src="../data/vehicles-data.js">

@@ -7,6 +7,7 @@ window.NovaPhotos = (() => {
     const queries = window.NOVA_PHOTO_QUERIES || {};
     const local = window.NOVA_LOCAL_PHOTOS || [];
     const credits = window.NOVA_PHOTO_CREDITS || {};
+    const studio = new Set(window.NOVA_STUDIO_PHOTOS || []);
     const pending = new Map();
     let queue = Promise.resolve();
     const normalize = value => String(value).normalize('NFD')
@@ -122,9 +123,17 @@ window.NovaPhotos = (() => {
                 attempt(originalUrl(id), { source: originalSource(id), title: 'Existing illustrative photograph' }, commons);
             } else commons();
         };
-        if (local.includes(id)) {
+        if (studio.has(id)) {
+            attempt(
+                `${root}assets/images/vehicles/photos/${id}.webp`,
+                { title: 'AI-assisted illustrative studio image', illustrative: true },
+                onFailure
+            );
+        } else if (local.includes(id)) {
             attempt(`${root}assets/images/vehicles/photos/${id}.jpg`, credits[id] || {}, remote);
-        } else remote();
+        } else {
+            remote();
+        }
     }
 
     // Defer API requests for cards outside the viewport.

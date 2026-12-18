@@ -1,7 +1,7 @@
 'use strict';
 (() => { const N = Nova, { $, tr } = N; const count = () => { if ($('favorite-count'))
     $('favorite-count').textContent = N.favorites().length; document.querySelectorAll('[data-favorite]').forEach(b => { const on = N.favorites().includes(b.dataset.favorite); b.textContent = on ? '♥' : '♡'; b.setAttribute('aria-pressed', on); }); }; document.addEventListener('nova:favorites', count); count(); window.addEventListener('storage', () => { count(); document.dispatchEvent(new Event('nova:favorites')); }); const status = document.createElement('div'); status.className = 'toast-note'; status.setAttribute('role', 'status'); document.body.append(status); let timer; document.addEventListener('click', e => { const b = e.target.closest('[data-compare]'); if (!b)
-    return; const ids = N.read('nova-compare', []), id = b.dataset.compare; let msg; if (ids.includes(id))
+    return; const saved = N.read('nova-compare', []), ids = Array.isArray(saved) ? [...new Set(saved.map(String).filter(id => N.cars.some(car => car.id === id)))] : [], id = b.dataset.compare; let msg; if (ids.includes(id))
     msg = tr('Already selected.', 'Është zgjedhur tashmë.');
 else if (ids.length >= 2)
     msg = tr('Maximum two vehicles. Remove one on Compare.', 'Maksimumi dy automjete. Hiq një te Krahasimi.');

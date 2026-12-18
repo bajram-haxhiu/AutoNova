@@ -8,8 +8,6 @@
         </title>
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet"/>
         <link href="css/styles.css" rel="stylesheet"/>
-        <script src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js" type="module">
-        </script>
         <link href="css/interactive-accessibility.css" rel="stylesheet"/>
     </head>
     <body class="nova" data-page="index" data-root="">
@@ -86,117 +84,87 @@
             </div>
         </header>
         <main class="nova-main" id="main">
-            <section class="showroom">
-                <div class="show-title">
-                    <h1 data-en="Every car, a journey that belongs to you." data-sq="Çdo makinë, një udhëtim që të përket.">
-                        Every car, a journey that belongs to you.
+            <section class="home-hero">
+                <div class="home-hero-content">
+                    <h1
+                        data-en="Every car, a journey that belongs to you."
+                        data-sq="Çdo makinë, një udhëtim që të përket."
+                    >
+                        Çdo makinë, një udhëtim që të përket.
                     </h1>
-                    <p>
-                        <span data-en="Discover a selection of exceptional vehicles." data-sq="Zbulo një koleksion automjetesh të përzgjedhura.">
-                            Discover a selection of exceptional vehicles.
-                        </span>
+                    <p
+                        data-en="Discover the vehicle that suits you."
+                        data-sq="Zbulo automjetin që të përshtatet."
+                    >
+                        Zbulo automjetin që të përshtatet.
                     </p>
-                </div>
-                <div class="stage">
-                    <div class="studio-wall">
+                    <div class="home-hero-actions">
+                        <a
+                            href="pages/vehicles.html"
+                            class="btn-primary"
+                            data-en="Explore vehicles"
+                            data-sq="Eksploro automjetet"
+                        >
+                            Eksploro automjetet
+                        </a>
+                        <a
+                            href="pages/compare.html"
+                            class="btn-secondary"
+                            data-en="Compare models"
+                            data-sq="Krahaso modelet"
+                        >
+                            Krahaso modelet
+                        </a>
                     </div>
-                    <div class="studio-model" id="studio-model">
-                        <model-viewer alt="Mercedes-Benz C220" auto-rotate="" auto-rotate-delay="2500" camera-controls="" camera-orbit="35deg 76deg auto" camera-target="0m 0.65m 0m" environment-image="neutral" exposure="1.05" field-of-view="28deg" id="showroom-viewer" interaction-prompt="none" loading="eager" reveal="auto" rotation-per-second="8deg" shadow-intensity="0.15" shadow-softness="0.45" src="assets/models/mercedes-benz-w206-c220.glb" touch-action="pan-y">
-                            <div class="plate-hotspot" data-visibility-attribute="visible" id="plate-front" slot="hotspot-plate-front">
-                                AutoNova
-                            </div>
-                            <div class="plate-hotspot plate-hotspot--rear" data-visibility-attribute="visible" id="plate-rear" slot="hotspot-plate-rear">
-                                AutoNova
-                            </div>
-                        </model-viewer>
-                        <div aria-live="polite" class="model-status" hidden="" id="model-status" role="status">
-                        </div>
-                    </div>
-                </div>
-                <div class="show-bottom">
-                    <div>
-                        <h2 id="studio-name">
-                            Mercedes-Benz W206 C220
-                        </h2>
-                    </div>
-                    <div class="studio-controls">
-                        <button aria-label="Previous car" id="prev-car">
-                            ←
-                        </button>
-                        <button aria-label="Pause slideshow" id="pause-car">
-                            Ⅱ
-                        </button>
-                        <button aria-label="Next car" id="next-car">
-                            →
-                        </button>
-                        <button aria-label="Zoom in" id="zoom-in">
-                            +
-                        </button>
-                        <button aria-label="Zoom out" id="zoom-out">
-                            −
-                        </button>
-                    </div>
-                    <a class="btn-primary" href="pages/vehicles.html">
-                        <span data-en="Explore vehicles" data-sq="Eksploro automjetet">
-                            Explore vehicles
-                        </span>
-                    </a>
-                    <a class="btn-secondary" href="pages/compare.html">
-                        <span data-en="Compare models" data-sq="Krahaso modelet">
-                            Compare models
-                        </span>
-                    </a>
-                    <a aria-haspopup="dialog" class="btn-secondary" data-consultation-open="" href="pages/consultation.html">
-                        <span data-en="Request advice" data-sq="Kërko këshillim">
-                            Request advice
-                        </span>
-                    </a>
                 </div>
             </section>
-            <section aria-labelledby="showroom-gallery-title" class="section">
-                <div class="section-head">
-                    <div>
-                        <h2 data-en="Discover the showroom" data-sq="Zbulo sallonin" id="showroom-gallery-title">
-                            Discover the showroom
-                        </h2>
-                        <p data-en="Illustrative photographs of automotive showrooms, not an actual AutoNova location." data-sq="Fotografi ilustruese të salloneve të automjeteve, jo të një ambienti real të AutoNova.">
-                            Illustrative photographs of automotive showrooms, not an actual AutoNova location.
-                        </p>
-                    </div>
+            <section class="section showroom-gallery" aria-labelledby="showroom-gallery-title">
+                <div class="showroom-gallery-heading">
+                    <h2
+                        id="showroom-gallery-title"
+                        data-en="Discover the showroom"
+                        data-sq="Zbulo sallonin"
+                    >
+                        Zbulo sallonin
+                    </h2>
+                    <p
+                        data-en="A modern space to explore vehicles."
+                        data-sq="Një ambient modern për të eksploruar automjetet."
+                    >
+                        Një ambient modern për të eksploruar automjetet.
+                    </p>
                 </div>
-                <div class="row g-4 nova-grid">
-                    <div class="col-12 col-md-6">
-                        <article class="nova-card">
-                            <div class="photo-wrap">
-                                <img alt="Cars inside a modern dealership / Automjete në një sallon modern" loading="lazy" onerror="this.onerror=null;this.closest('article').hidden=true;" src="https://images.pexels.com/photos/25857424/pexels-photo-25857424.jpeg?auto=compress&cs=tinysrgb&w=1200"/>
-                            </div>
-                            <div class="card-content">
-                                <h3 data-en="Explore the collection" data-sq="Eksploro koleksionin">
-                                    Explore the collection
-                                </h3>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <article class="nova-card">
-                            <div class="photo-wrap">
-                                <img alt="Vehicles displayed at an indoor automotive exhibition / Automjete në ekspozitë" loading="lazy" onerror="this.onerror=null;this.closest('article').hidden=true;" src="https://images.pexels.com/photos/9702396/pexels-photo-9702396.jpeg?auto=compress&cs=tinysrgb&w=1200"/>
-                            </div>
-                            <div class="card-content">
-                                <h3 data-en="Automotive inspiration" data-sq="Frymëzim automobilistik">
-                                    Automotive inspiration
-                                </h3>
-                            </div>
-                        </article>
-                    </div>
+                <div class="showroom-video-container">
+                    <video
+                        class="showroom-video"
+                        autoplay
+                        muted
+                        loop
+                        playsinline
+                        controls
+                        preload="metadata"
+                        poster="assets/images/showroom/showroom-main.png"
+                        aria-label="Video ilustruese e sallonit AutoNova"
+                    >
+                        <source
+                            src="assets/videos/showroom-tour.mp4"
+                            type="video/mp4"
+                        >
+                    </video>
+                </div>
+                <div class="showroom-gallery-footer">
+                    <a
+                        href="pages/Vehicle_Gallery_UI.html"
+                        data-en="Explore the gallery →"
+                        data-sq="Eksploro galerinë →"
+                    >
+                        Eksploro galerinë →
+                    </a>
                 </div>
             </section>
             <section class="section">
                 <div class="section-head">
                     <div>
-                        <div class="eyebrow">
-                            THE COLLECTION / 01
-                        </div>
                         <h2 data-en="Featured vehicles" data-sq="Automjetet e përzgjedhura">
                             Featured vehicles
                         </h2>
@@ -213,9 +181,6 @@
             <section class="section">
                 <div class="section-head">
                     <div>
-                        <div class="eyebrow">
-                            YOUR LIFESTYLE / 02
-                        </div>
                         <h2 data-en="Explore by category" data-sq="Eksploro sipas kategorisë">
                             Explore by category
                         </h2>
@@ -427,9 +392,7 @@
                     <div class="consultation-media">
                         <video controls="" id="consultation-video" loop="" muted="" playsinline="" preload="none" src="assets/videos/consultation.mp4">
                         </video>
-                        <p data-en="Illustrative consultation video" data-sq="Video ilustruese e këshillimit">
-                            Illustrative consultation video
-                        </p>
+                       
                     </div>
                     <div class="consultation-fields">
                         <p data-en="Tell us what you are looking for. This is a demo; no request is sent to a server." data-sq="Na trego çfarë po kërkon. Ky është demonstrim; asnjë kërkesë nuk dërgohet në server.">
@@ -524,16 +487,11 @@
                 </a>
             </div>
             <div>
-                <p data-en="Educational frontend project. Inventory and prices are illustrative." data-sq="Projekt frontend edukativ. Inventari dhe çmimet janë demonstrative.">
-                    Educational frontend project. Inventory and prices are illustrative.
+                <p data-en="AutoNova – Demonstration automotive platform." data-sq=" AutoNova – Platformë demonstrative për automjete.">
+                    AutoNova – Demonstration automotive platform.
                 </p>
                 <small>
-                    © 2026 AutoNova ·
-                    <a href="PHOTO_CREDITS.html">
-                        <span data-en="Photo credits" data-sq="Burimet e fotove">
-                            Photo credits
-                        </span>
-                    </a>
+                    © 2026 AutoNova 
                 </small>
             </div>
             <div class="footer-project-links">
@@ -547,11 +505,7 @@
                         Certifications
                     </span>
                 </a>
-                <a class="footer-link" href="pages/Interactive_UI.html">
-                    <span data-en="Navigation demo" data-sq="Demonstrim navigimi">
-                        Navigation demo
-                    </span>
-                </a>
+                
             </div>
         </footer>
         <script src="data/vehicles-data.js">
@@ -563,8 +517,6 @@
         <script src="data/photo-queries.js"></script>
         <script src="js/photo-loader.js"></script>
         <script src="js/main.js">
-        </script>
-        <script src="js/showroom.js">
         </script>
         <script src="js/vehicle-catalog.js">
         </script>
